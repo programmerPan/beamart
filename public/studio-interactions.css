@@ -1,0 +1,9 @@
+#cornerHandles{position:absolute;inset:0;pointer-events:none}
+.corner{width:26px;height:26px;border-width:4px;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;will-change:left,top}
+.button-grid button,.wide,.corner-select button,.nudge-pad button,select,input[type=range]{touch-action:manipulation}
+button,.button,a,select{ -webkit-tap-highlight-color:transparent }
+html,body{ -webkit-text-size-adjust:100% }
+.corner::after{content:"";position:absolute;inset:-12px;border-radius:50%}
+.corner.dragging{width:32px;height:32px;background:#ff7357;box-shadow:0 0 0 5px #ff735744}
+@media(max-width:900px){.corner{width:30px;height:30px}.corner::after{inset:-14px}}
+.corner-select{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.corner-select button{font-size:26px;min-height:54px}.corner-select button.active{background:#ff7357;color:#160a07;border-color:#ff7357}.nudge-pad{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0}.nudge-pad div{display:flex;gap:8px}.nudge-pad button{width:58px;height:48px;font-size:22px}

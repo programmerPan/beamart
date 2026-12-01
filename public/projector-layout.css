@@ -1,0 +1,21 @@
+#projectorEmpty{position:fixed;inset:0;background:#000;z-index:1}
+#projectorEmpty[hidden]{display:none!important}
+#exitFullscreen{z-index:3;opacity:.78!important;cursor:pointer!important}
+#exitFullscreen:focus,#exitFullscreen:hover{opacity:1!important}
+.projector-card{padding:18px;overflow:hidden;gap:12px}
+.projector-heading{display:flex;align-items:center;justify-content:center;gap:12px}
+.projector-heading h1{margin:0}
+.projector-heading p{margin:4px 0 0}
+#connectionLayout{display:grid;grid-template-columns:repeat(2,minmax(220px,310px));gap:18px;align-items:stretch;justify-content:center;width:min(94vw,680px)}
+#connectionLayout.lan-only{grid-template-columns:minmax(250px,330px) minmax(260px,330px);width:min(94vw,680px)}
+#connectionLayout.lan-only #pageQrPanel{padding:16px}
+#connectionLayout.lan-only #qr{width:min(34vw,220px);height:min(34vw,220px)}
+#hotspotInfo,#pageQrPanel{min-width:0;border:1px solid #343a44;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;color:#ddd;line-height:1.25}
+#projectorUpdatePanel{min-width:0;border:1px solid #343a44;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:9px;color:#ddd;text-align:left}#projectorUpdatePanel button{width:100%;min-height:44px}#projectorUpdatePanel button:focus{outline:4px solid #fff;outline-offset:2px;border-color:var(--accent)}#projectorUpdatePanel progress{width:100%;accent-color:var(--accent)}#projectorUpdateCurrent,#projectorUpdateStatus{font-size:14px;line-height:1.35}#projectorUpdateStatus{color:#9ed8ae}#projectorUpdateHint{color:#8d95a3}
+#hotspotInfo span,#pageQrPanel strong{max-width:100%;overflow-wrap:anywhere;font-size:15px}
+#wifiQr,.projector-card #qr{width:min(24vw,180px);height:min(24vw,180px);background:#fff;border:8px solid #fff;margin:5px auto 0;flex:0 0 auto}
+#wifiQr svg,#pageQrPanel #qr svg{display:block;width:100%;height:100%}
+.projector-notes{display:flex;flex-direction:column;gap:4px}
+@media(max-height:650px){.projector-card{padding:10px;gap:7px}.projector-heading .mark{width:30px;height:30px}.projector-heading h1{font-size:22px}.projector-heading p{font-size:13px}#connectionLayout{gap:12px}#hotspotInfo,#pageQrPanel,#projectorUpdatePanel{padding:8px}#wifiQr,.projector-card #qr{width:min(22vw,145px);height:min(22vw,145px);border-width:6px}#projectorUpdatePanel{gap:5px}#projectorUpdatePanel button{min-height:36px;padding:6px}.projector-notes small{font-size:11px}}
+@media(max-height:480px){.projector-heading p,.projector-notes{display:none}#wifiQr,.projector-card #qr{width:min(20vw,120px);height:min(20vw,120px)}#hotspotInfo span,#pageQrPanel strong{font-size:12px}}
+@media(max-width:540px){#connectionLayout,#connectionLayout.lan-only{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:98vw}#hotspotInfo,#pageQrPanel,#projectorUpdatePanel{padding:6px;font-size:12px}#wifiQr,.projector-card #qr{width:min(38vw,145px);height:min(38vw,145px)}}

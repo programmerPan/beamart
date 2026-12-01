@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+
+def releaseKeystore = System.getenv('RUGBEAM_KEYSTORE_PATH')
+def releaseStorePassword = System.getenv('RUGBEAM_KEYSTORE_PASSWORD')
+def releaseKeyPassword = System.getenv('RUGBEAM_KEY_PASSWORD')
+
+android {
+    namespace 'com.tufting.projectionstudio'
+    compileSdk 35
+    lint { disable 'ExpiredTargetSdkVersion' }
+
+    defaultConfig {
+        applicationId 'com.rugbeam.studio'
+        minSdk 21
+        targetSdk 28
+        versionCode 147
+        versionName '1.0.47'
+    }
+
+    sourceSets { main { assets.srcDirs = ['src/main/assets', '../../public'] } }
+    signingConfigs {
+        release {
+            if (releaseKeystore && releaseStorePassword && releaseKeyPassword) {
+                storeFile file(releaseKeystore)
+                storePassword releaseStorePassword
+                keyAlias 'rugbeam-release'
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug'; versionNameSuffix '-debug' }
+        release { signingConfig signingConfigs.release; minifyEnabled false; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.google.zxing:core:3.5.3'
+}
