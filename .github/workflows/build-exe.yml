@@ -1,5 +1,7 @@
 name: Build BeamArt Factory Windows
 on:
+  push:
+    branches: [factory/windows-tool-build]
   workflow_dispatch:
 jobs:
   build:
