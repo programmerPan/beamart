@@ -1,0 +1,23 @@
+name: Build BeamArt Factory Windows
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyinstaller==6.11.1
+      - run: python -m PyInstaller --noconfirm --clean --onedir --windowed --name BeamArt-Factory factory.py
+      - shell: pwsh
+        run: |
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile adb.zip
+          Expand-Archive adb.zip -DestinationPath dist/BeamArt-Factory
+          Copy-Item README.txt dist/BeamArt-Factory/
+          Compress-Archive -Path dist/BeamArt-Factory -DestinationPath BeamArt-Factory-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BeamArt-Factory-Windows
+          path: BeamArt-Factory-Windows.zip
